@@ -99,5 +99,5 @@
     }
   },
   "notes": "테스트1",
-  "mapPublic": true
+  "mapPublic": false
 }
