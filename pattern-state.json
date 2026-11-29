@@ -98,5 +98,6 @@
       ]
     }
   },
-  "notes": "테스트1"
+  "notes": "테스트1",
+  "mapPublic": true
 }
