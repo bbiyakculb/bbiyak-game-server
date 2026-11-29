@@ -1,3 +1,4 @@
+import {handlePatternHttp} from './pattern_online.mjs';
 import {isYutMessage,handleYutMessage,detachYut,cleanYutRooms} from './yut_online.mjs';
 import {isSeotdaMessage,handleSeotdaMessage,detachSeotda,cleanSeotdaRooms,getSeotdaRoomCount} from './seotda_online.mjs';
 import {isAlkkagiMessage,handleAlkkagiMessage,detachAlkkagi,tickAlkkagi} from './alkkagi_online.mjs';
@@ -145,6 +146,7 @@ async function writeBest(game,item){
 function sendJson(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 function checkRate(req){const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'unknown').split(',')[0].trim().slice(0,80);const current=Date.now();const v=rate.get(ip)||{since:current,n:0};if(current-v.since>minute){v.since=current;v.n=0;}v.n++;rate.set(ip,v);return v.n<=100;}
 const server=http.createServer(async(req,res)=>{
+  if(await handlePatternHttp(req,res))return;
   const origin=req.headers.origin||'';
   const allowed=!ORIGIN||!origin||origin===ORIGIN;
   res.setHeader('Access-Control-Allow-Origin',ORIGIN||'*');res.setHeader('Vary','Origin');
