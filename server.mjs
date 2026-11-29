@@ -150,7 +150,7 @@ const server=http.createServer(async(req,res)=>{
   const origin=req.headers.origin||'';
   const allowed=!ORIGIN||!origin||origin===ORIGIN;
   res.setHeader('Access-Control-Allow-Origin',ORIGIN||'*');res.setHeader('Vary','Origin');
-  res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods','GET,POST,PUT,OPTIONS');,'GET,POST,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers','Content-Type');
   if(req.method==='OPTIONS'){res.writeHead(allowed?204:403);res.end();return;}
   if(!allowed){sendJson(res,403,{error:'허용되지 않은 출처입니다.'});return;}
