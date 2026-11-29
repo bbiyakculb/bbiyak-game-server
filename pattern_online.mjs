@@ -12,7 +12,7 @@ const branch=process.env.PATTERN_BRANCH||'pattern-data';
 const token=process.env.GITHUB_TOKEN||'';
 
 const configured=
-  admin.length>=12 &&
+  admin.length>=4 &&
   /^[\w.-]+\/[\w.-]+$/.test(repo) &&
   !!token;
 
