@@ -146,14 +146,14 @@ async function writeBest(game,item){
 function sendJson(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 function checkRate(req){const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'unknown').split(',')[0].trim().slice(0,80);const current=Date.now();const v=rate.get(ip)||{since:current,n:0};if(current-v.since>minute){v.since=current;v.n=0;}v.n++;rate.set(ip,v);return v.n<=100;}
 const server=http.createServer(async(req,res)=>{
-  if(await handlePatternHttp(req,res))return;
   const origin=req.headers.origin||'';
   const allowed=!ORIGIN||!origin||origin===ORIGIN;
   res.setHeader('Access-Control-Allow-Origin',ORIGIN||'*');res.setHeader('Vary','Origin');
-  res.setHeader('Access-Control-Allow-Methods','GET,POST,PUT,OPTIONS');,'GET,POST,OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods','GET,POST,PUT,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers','Content-Type');
   if(req.method==='OPTIONS'){res.writeHead(allowed?204:403);res.end();return;}
   if(!allowed){sendJson(res,403,{error:'허용되지 않은 출처입니다.'});return;}
+  if(await handlePatternHttp(req,res))return;
   if(!checkRate(req)){sendJson(res,429,{error:'요청이 너무 많습니다. 잠시 후 다시 시도하세요.'});return;}
   const url=new URL(req.url||'/',`http://${req.headers.host||'localhost'}`);
   if(url.pathname==='/health'||url.pathname==='/'){sendJson(res,200,{ok:true,service:'bbiyak-minigames',rooms:rooms.size,githubConfigured:GH_ENABLED,seotdaRooms:getSeotdaRoomCount()});return;}
