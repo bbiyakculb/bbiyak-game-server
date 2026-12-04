@@ -1,3 +1,4 @@
+import {handleCoinHttp} from './coin_scheduler.mjs';
 import {handlePatternHttp} from './pattern_online.mjs';
 import {isYutMessage,handleYutMessage,detachYut,cleanYutRooms} from './yut_online.mjs';
 import {isSeotdaMessage,handleSeotdaMessage,detachSeotda,cleanSeotdaRooms,getSeotdaRoomCount} from './seotda_online.mjs';
@@ -153,6 +154,8 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('Access-Control-Allow-Headers','Content-Type');
   if(req.method==='OPTIONS'){res.writeHead(allowed?204:403);res.end();return;}
   if(!allowed){sendJson(res,403,{error:'허용되지 않은 출처입니다.'});return;}
+  if(await handleCoinHttp(req,res))return;
+  if(await handlePatternHttp(req,res))return;
   if(await handlePatternHttp(req,res))return;
   if(!checkRate(req)){sendJson(res,429,{error:'요청이 너무 많습니다. 잠시 후 다시 시도하세요.'});return;}
   const url=new URL(req.url||'/',`http://${req.headers.host||'localhost'}`);
